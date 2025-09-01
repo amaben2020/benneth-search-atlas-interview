@@ -2,7 +2,6 @@ import { useRouter } from 'next/router';
 import Layout from '@/components/Layout';
 import { fetcher } from '@/utils/fetcher';
 import useSWR, { mutate } from 'swr';
-import router from 'next/router';
 import { useEffect } from 'react';
 
 interface Book {
@@ -15,22 +14,19 @@ interface Book {
 export default function BookDetails() {
   const router = useRouter();
   const { id } = router.query;
-  // const [book, setBook] = useState<Book | null>(null);
 
-  const {
-    data: book,
-    isLoading,
-    error,
-  } = useSWR<Book>(`/api/books/${id}`, fetcher);
+  const URL = `/api/books/${id}`;
+
+  const { data: book, isLoading, error } = useSWR<Book>(URL, fetcher);
 
   const toggleAvailability = async () => {
     try {
-      await fetch(`/api/books/${id}`, { method: 'PUT' });
+      await fetch(URL, { method: 'PUT' });
 
-      mutate(`/api/books/${id}`);
+      mutate(URL);
     } catch (error) {
       console.log(error);
-      mutate(`/api/books/${id}`);
+      mutate(URL);
     }
   };
 

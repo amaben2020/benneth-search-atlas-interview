@@ -14,7 +14,7 @@ export default function MemoryLeak() {
 
     window.addEventListener('mousemove', handler);
 
-    // cleanup
+    // cleanup after ourselves
     return () => {
       clearInterval(interval);
       window.removeEventListener('mousemove', handler);
