@@ -1,6 +1,7 @@
-import { createContext, useContext } from "react";
-import { readingListStore } from "./ReadingListStore";
+import { createContext } from 'react';
+import { ReadingListStore } from './ReadingListStore';
 
-const ReadingListContext = createContext(readingListStore);
-
-export const useReadingList = () => useContext(ReadingListContext);
+type TReadingListStore = {
+  store: ReadingListStore;
+};
+export const ReadingListContext = createContext<TReadingListStore | null>(null);
